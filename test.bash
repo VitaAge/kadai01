@@ -12,13 +12,13 @@ res=0
 ### NORMAL INPUT (ALL) ###
 out=$(seq 5 | ./toukei)
 [ "$?" = 0 ] || ng "$LINENO"
-expected="count: 5
-sum: 15
-mean: 3
-median: 3
-min: 1
-max: 5
-std: 1.41421"
+expected="5
+15
+3
+3
+1
+5
+1.41421"
 [ "${out}" = "${expected}" ] || ng "$LINENO"
 
 ### NORMAL INPUT (OPTIONS) ###
