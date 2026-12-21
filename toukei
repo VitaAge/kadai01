@@ -39,13 +39,7 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
 
     if mode == "all":
-        print(f"count: {n}")
-        print(f"sum: {total:g}")
-        print(f"mean: {mean:g}")
-        print(f"median: {median:g}")
-        print(f"min: {min_val:g}")
-        print(f"max: {max_val:g}")
-        print(f"std: {std_dev:g}")
+        print(f"{n}\n{total:g}\n{mean:g}\n{median:g}\n{min_val:g}\n{max_val:g}\n{std_dev:g}")
     elif mode == "--count":
         print(n)
     elif mode == "--sum":
