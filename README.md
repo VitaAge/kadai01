@@ -1,13 +1,13 @@
 ```markdown
 # statsコマンド
-![test](https://github.com/VitaAge/robosys2026kadai/actions/workflows/test.yml/badge.svg)
+![test](https://github.com/VitaAge/kadai01/actions/workflows/test.yml/badge.svg)
 
 標準入力から読み込んだ数値データの基本統計量（個数・合計・平均・中央値・最小値・最大値・標準偏差）を計算して出力するLinuxコマンドです。
 
 ## インストール方法
 ```bash
-$ git clone [https://github.com/VitaAge/robosys2026kadai.git](https://github.com/VitaAge/robosys2026kadai.git)
-$cd robosys2026kadai$ chmod +x stats
+$ git clone [https://github.com/VitaAge/kadai01.git](https://github.com/VitaAge/kadai01.git)
+$cd kadai01$ chmod +x stats
 
 ```
 
@@ -31,7 +31,7 @@ $cd robosys2026kadai$ chmod +x stats
 ### 基本的な実行（全統計量の出力）
 
 ```bash
-$ seq 5 | ./stats
+$ seq 5 | ./toukei
 5
 15
 3
@@ -45,19 +45,19 @@ $ seq 5 | ./stats
 ### オプションを指定した実行
 
 ```bash
-$ seq 10 | ./stats --count
+$ seq 10 | ./toukei --count
 10
-$ seq 10 | ./stats --sum
+$ seq 10 | ./toukei --sum
 55
-$ seq 10 | ./stats --mean
+$ seq 10 | ./toukei --mean
 5.5
-$ seq 10 | ./stats --median
+$ seq 10 | ./toukei --median
 5.5
-$ seq 10 | ./stats --min
+$ seq 10 | ./toukei --min
 1
-$ seq 10 | ./stats --max
+$ seq 10 | ./toukei --max
 10
-$ seq 10 | ./stats --std
+$ seq 10 | ./toukei --std
 2.87228
 
 ```
@@ -65,9 +65,9 @@ $ seq 10 | ./stats --std
 ### 小数や負の数を含むデータの計算
 
 ```bash
-$ printf -- "-10\n0\n10\n" | ./stats --sum
+$ printf -- "-10\n0\n10\n" | ./toukei --sum
 0
-$ printf "1.5\n2.5\n3.5\n" | ./stats --mean
+$ printf "1.5\n2.5\n3.5\n" | ./toukei --mean
 2.5
 
 ```
@@ -76,10 +76,10 @@ $ printf "1.5\n2.5\n3.5\n" | ./stats --mean
 
 ```bash
 # ファイルからリダイレクトで読み込む場合
-$ ./stats --mean < data.txt
+$ ./toukei --mean < data.txt
 
 # 計算結果を変数に代入する場合
-$AVG=$(seq 1 100 | ./stats --mean)
+$AVG=$(seq 1 100 | ./toukei --mean)
 $ echo "$AVG"
 50.5
 
@@ -90,12 +90,12 @@ $ echo "$AVG"
 数値以外の文字列や空の入力、不明なオプションが渡された場合は、標準エラー出力にメッセージを表示して終了ステータス `1` で終了します。
 
 ```bash
-$ echo "abc" | ./stats
+$ echo "abc" | ./toukei
 Error: invalid number 'abc'
 $echo$?
 1
 
-$ seq 5 | ./stats --unknown
+$ seq 5 | ./toukei --unknown
 Error: unknown option '--unknown'
 $echo$?
 1
@@ -116,4 +116,4 @@ $echo$?
 ## ライセンス
 
 * このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
-* © 2026 VitaAGE
+* © 2026 Yamada Itsuki
